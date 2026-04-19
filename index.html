@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Minha Fintech</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+  <h1>💰 Minha Fintech</h1>
+  <input id="email" placeholder="Email"><br><br>
+  <input id="senha" type="password" placeholder="Senha"><br><br>
+  <button onclick="cadastrar()">Criar conta</button>
+  <button onclick="login()">Entrar</button>
+  <script type="module">
+
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, setDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const firebaseConfig = {
+    apiKey: "AIzaSy...",
+  authDomain: "my-fintech-38420.firebaseapp.com",
+
+  projectId: "my-fintech-38420"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+window.cadastrar = async () => {
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+  const user = await createUserWithEmailAndPassword(auth, email, senha);
+  await setDoc(doc(db, "usuarios", user.user.uid), {
+    email: email,
+    saldo: 0
+  });
+  alert("Conta criada!");
+};
+window.login = async () => {
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+  await signInWithEmailAndPassword(auth, email, senha);
+  alert("Login feito!");
+};
+</script>
+</body>
+</html>
